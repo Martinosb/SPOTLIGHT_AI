@@ -1,0 +1,7 @@
+{
+  "uuid": "aiwindows@martin",
+  "name": "AI Spotlight Windows",
+  "description": "Exposes the open-window list and window activation over D-Bus so the AI Spotlight launcher can switch windows. Listing/activating other apps' windows is impossible from a normal app on Wayland; this tiny helper runs inside GNOME Shell where the Meta window API lives.",
+  "shell-version": ["45", "46", "47", "48"],
+  "version": 1
+}

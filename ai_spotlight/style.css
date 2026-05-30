@@ -1,0 +1,287 @@
+window.spotlight-root {
+  background: transparent;
+}
+
+.spotlight-card {
+  /* Window == card (no margin) so blur-my-shell frames it exactly — no phantom
+     rectangle. The glow lives INSIDE the glass as a breathing inset rim. */
+  margin: 0;
+  background-color: rgba(26, 26, 30, 0.74);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #f2f2f4;
+  padding: 0;
+  /* Smooth breath for the rim, and the fade-in/out when typing starts/stops;
+     the busy state speeds it up a touch. */
+  transition: box-shadow 1600ms cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+/* ── Warm-horizon intelligence rim (indigo → magenta → amber) ───────────────
+   A luminous light along the INSIDE edge of the glass — no outward spread, so
+   blur-my-shell stays perfectly framed (zero border). Indigo washes the top
+   edge, amber the bottom, magenta the sides → the warm-horizon gradient reads
+   around the rim. `.aura` = dim breath, `.aura.peak` = bright breath (a timer
+   alternates them); `.busy` warms it while the AI is thinking. Negative spread
+   keeps each glow hugging its edge so the centre stays clean for text. */
+
+.spotlight-card.aura {
+  box-shadow:
+    inset 0  16px 30px -10px rgba(99, 102, 241, 0.34),
+    inset 0 -16px 30px -10px rgba(245, 158, 11, 0.26),
+    inset  15px 0 30px -12px rgba(217, 70, 239, 0.26),
+    inset -15px 0 30px -12px rgba(217, 70, 239, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.spotlight-card.aura.peak {
+  box-shadow:
+    inset 0  20px 38px -10px rgba(99, 102, 241, 0.52),
+    inset 0 -20px 38px -10px rgba(245, 158, 11, 0.42),
+    inset  19px 0 38px -12px rgba(217, 70, 239, 0.42),
+    inset -19px 0 38px -12px rgba(217, 70, 239, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* AI is generating — a little warmer and a little quicker, still soft. */
+.spotlight-card.busy {
+  transition-duration: 850ms;
+}
+
+.spotlight-card.busy.aura {
+  box-shadow:
+    inset 0  18px 34px -10px rgba(99, 102, 241, 0.46),
+    inset 0 -18px 34px -10px rgba(245, 158, 11, 0.38),
+    inset  17px 0 34px -12px rgba(217, 70, 239, 0.38),
+    inset -17px 0 34px -12px rgba(217, 70, 239, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.spotlight-card.busy.aura.peak {
+  box-shadow:
+    inset 0  24px 44px -10px rgba(99, 102, 241, 0.66),
+    inset 0 -24px 44px -10px rgba(245, 158, 11, 0.54),
+    inset  22px 0 44px -12px rgba(217, 70, 239, 0.56),
+    inset -22px 0 44px -12px rgba(217, 70, 239, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.input-row {
+  padding: 0 18px 0 22px;
+}
+
+.prompt-icon {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 18px;
+  margin-right: 2px;
+}
+
+.prompt-entry {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f2f2f4;
+  font-size: 19px;
+  font-weight: 400;
+  caret-color: #ffffff;
+  padding: 0;
+  min-height: 64px;
+}
+
+.prompt-entry placeholder {
+  color: rgba(255, 255, 255, 0.32);
+  font-weight: 300;
+}
+
+.prompt-entry selection {
+  background-color: rgba(120, 160, 255, 0.30);
+}
+
+.model-btn {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin: 17px 0;
+  font-size: 11px;
+  font-weight: 500;
+  min-height: 0;
+  min-width: 0;
+}
+
+.model-btn:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #fff;
+}
+
+.model-btn > * {
+  min-height: 0;
+  padding: 0;
+}
+
+.mic-btn {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 999px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  margin: 17px 4px 17px 0;
+  font-size: 11px;
+}
+
+.mic-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.mic-btn label {
+  font-size: 13px;
+  color: inherit;
+}
+
+.mic-btn.recording {
+  background-color: rgba(255, 80, 80, 0.28);
+  border-color: rgba(255, 110, 110, 0.65);
+  color: #ff9a9a;
+  box-shadow: 0 0 0 3px rgba(255, 100, 100, 0.18);
+}
+
+.mic-btn.working {
+  background-color: rgba(140, 180, 255, 0.18);
+  border-color: rgba(140, 180, 255, 0.45);
+  color: #a9c8ff;
+}
+
+.stop-btn {
+  background-color: rgba(255, 90, 90, 0.20);
+  color: #ff9a9a;
+  border: 1px solid rgba(255, 110, 110, 0.5);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin: 14px 0;
+  font-size: 11px;
+  min-height: 0;
+}
+
+.stop-btn:hover {
+  background-color: rgba(255, 90, 90, 0.32);
+  color: #fff;
+}
+
+.ghost-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 999px;
+  padding: 3px 12px;
+  margin: 14px 0;
+  font-size: 11px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.ghost-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.response-scroll {
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.results-scroll {
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.term-area {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 8px 12px 12px;
+}
+.term-area vte-terminal {
+  background: transparent;
+}
+
+.results-list {
+  background: transparent;
+  padding: 6px;
+}
+
+.results-list row {
+  background: transparent;
+  border-radius: 12px;
+  margin: 1px 0;
+}
+
+.results-list row:selected {
+  background-color: rgba(120, 160, 255, 0.22);
+}
+
+.result-row {
+  padding: 8px 12px;
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 160ms ease;
+}
+
+/* Springy "pop" when a file is picked up to drag out of Spotlight. */
+.result-row.drag-pop {
+  transform: scale(1.10) translateY(-3px);
+}
+
+/* Dim the source row while the drag is in flight. */
+.result-row.dragging {
+  opacity: 0.45;
+}
+
+.result-title {
+  font-size: 14px;
+  color: #f2f2f4;
+}
+
+.result-subtitle {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.result-kind {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.30);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.response-view,
+.response-view text {
+  background: transparent;
+  color: #ececef;
+  font-size: 14px;
+  font-family: -apple-system, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+.response-view text selection {
+  background-color: rgba(120, 160, 255, 0.30);
+  color: #ffffff;
+}
+
+scrollbar {
+  background: transparent;
+  border: none;
+  margin: 8px 4px;
+}
+
+scrollbar slider {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  min-width: 5px;
+  min-height: 24px;
+}
+
+scrollbar slider:hover {
+  background-color: rgba(255, 255, 255, 0.32);
+}

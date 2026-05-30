@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Claude Code local settings (machine-specific permissions)
+.claude/settings.local.json
+
+# User config & runtime data live under ~/.config and ~/.local — never inside
+# the repo — but ignore any accidental copies, in case they get pasted in.
+config.toml
+google_client.json
+google_token.json
+*.token
+*.key
+.env
+.env.*
+
+# Chrome extension signing key (private)
+browser_bridge/extension/key.pem
+
+# Logs
+*.log
